@@ -17,6 +17,9 @@ Board sizes were measured from a photo with a tape measure: Viva board 100 x 100
 
 **Settings:** PLA, 0.2 mm layers, 3 walls, 15% gyroid. Rough weights: box 207 g, lid 75 g, floor 55 g, tower 34 g, bolt 3 g. Steps are in [PRINTING.md](PRINTING.md).
 
+## Interactive 3D walkthrough
+[IRLock_3D_walkthrough.html](IRLock_3D_walkthrough.html): download it and open it in a browser (it loads three.js from a CDN, so it needs internet). Spin the case around, open the lid, and play through opening it, a wrong code, changing the code and setting up a remote. The OLED runs a JavaScript copy of the final firmware.
+
 ## Layout under the floor (looking down, hinge on the left)
 ![Top view](renders/top_view_labeled.png)
 

@@ -1,0 +1,240 @@
+\documentclass[border=8mm]{standalone}
+\usepackage[american]{circuitikz}
+\usepackage{helvet}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\renewcommand{\familydefault}{\sfdefault}
+\ctikzset{bipoles/length=0.9cm, diodes/scale=0.8, nodes width=0.07}
+\begin{document}
+\begin{tikzpicture}[line width=0.6pt, every node/.style={font=\sffamily}]
+\draw[dashed,thick] (0.4,-0.6) rectangle (9.6,22.6);
+\node[anchor=south west,inner sep=1.5pt,font=\small\sffamily] at (0.6,22.6) {\textbf{VIVA 5.4 BOARD} (controller)};
+\draw (0.9,20.9) rectangle (2.5,21.9); \node[font=\tiny\sffamily,align=center] at (1.7,21.4) {J1\\DC JACK\\7--12 V};
+\draw (3.1,20.9) rectangle (4.5,21.9); \node[font=\tiny\sffamily,align=center] at (3.8,21.4) {VR1\\5 V REG};
+\draw (2.5,21.4) -- (3.1,21.4);
+\draw (4.5,21.4) -- (9.0,21.4);
+\node[anchor=south west,inner sep=1.5pt,font=\tiny\sffamily] at (4.6,21.4) {+5 V \textit{(hot whenever J1 is powered)}};
+\draw[thick] (4.6,1.0) rectangle (7.5,20.6);
+\node[font=\small\sffamily\bfseries,align=center] at (6.05,15.0) {U1};
+\node[font=\scriptsize\sffamily,align=center,rotate=90] at (5.4,15.0) {PIC16F1829 \;(DIP-20)};
+\draw (6.05,21.4) node[circ]{} -- (6.05,20.6); \node[font=\tiny\sffamily,anchor=north] at (6.05,20.6) {VDD (1)};
+\draw (6.05,1.0) -- (6.05,0.3) node[circ]{}; \node[font=\tiny\sffamily,anchor=south] at (6.05,1.0) {VSS (20)};
+\draw (2.2,0.3) -- (9.0,0.3); \draw (2.2,0.3) node[ground]{}; \node[font=\scriptsize\sffamily,anchor=east] at (2.0,-0.15) {G1};
+\draw (7.5,17.9) -- (8.4,17.9);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,17.9) {RC5 (5)};
+\draw (7.5,13.1) -- (8.4,13.1);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,13.1) {RB6 (11)};
+\draw (7.5,12.05) -- (8.4,12.05);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,12.05) {RB4 (13)};
+\draw (7.5,11.0) -- (8.4,11.0);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,11.0) {RC0 (16)};
+\draw (7.5,9.35) -- (8.4,9.35);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,9.35) {RC1 (15)};
+\draw (7.5,6.2) -- (8.4,6.2);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,6.2) {RA2 (17)};
+\draw (7.5,5.15) -- (8.4,5.15);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,5.15) {RA4 (3)};
+\draw (7.5,1.8) -- (8.4,1.8);
+\node[font=\tiny\sffamily,anchor=east] at (7.45,1.8) {RC4 (6)};
+\draw[fill=white] (8.4,21.18) rectangle (9.0,21.619999999999997); \node[font=\tiny\sffamily] at (8.7,21.4) {L1};
+\draw[fill=white] (8.4,0.07999999999999999) rectangle (9.0,0.52); \node[font=\tiny\sffamily] at (8.7,0.3) {R1};
+\draw[fill=white] (8.4,17.68) rectangle (9.0,18.119999999999997); \node[font=\tiny\sffamily] at (8.7,17.9) {L5};
+\draw[fill=white] (8.4,12.879999999999999) rectangle (9.0,13.32); \node[font=\tiny\sffamily] at (8.7,13.1) {R10};
+\draw[fill=white] (8.4,11.83) rectangle (9.0,12.270000000000001); \node[font=\tiny\sffamily] at (8.7,12.05) {R8};
+\draw[fill=white] (8.4,10.78) rectangle (9.0,11.22); \node[font=\tiny\sffamily] at (8.7,11.0) {R5};
+\draw[fill=white] (8.4,9.129999999999999) rectangle (9.0,9.57); \node[font=\tiny\sffamily] at (8.7,9.35) {R6};
+\draw[fill=white] (8.4,5.98) rectangle (9.0,6.42); \node[font=\tiny\sffamily] at (8.7,6.2) {R4};
+\draw[fill=white] (8.4,4.930000000000001) rectangle (9.0,5.37); \node[font=\tiny\sffamily] at (8.7,5.15) {L3};
+\draw[fill=white] (8.4,1.58) rectangle (9.0,2.02); \node[font=\tiny\sffamily] at (8.7,1.8) {L6};
+\draw (0.8,7.6) rectangle (3.4,10.8);
+\node[font=\tiny\sffamily,align=center] at (2.1,9.2) {MPLAB SNAP\\on ICSP header\\[2pt]programming only,\\no wires to add};
+\draw[densely dotted] (3.4,10.2) -- (4.6,10.2); \node[font=\tiny\sffamily,anchor=west] at (4.62,10.2) {RA0 (19) ICSPDAT};
+\draw[densely dotted] (3.4,9.2) -- (4.6,9.2); \node[font=\tiny\sffamily,anchor=west] at (4.62,9.2) {RA1 (18) ICSPCLK};
+\draw[densely dotted] (3.4,8.2) -- (4.6,8.2); \node[font=\tiny\sffamily,anchor=west] at (4.62,8.2) {RA3 (4) MCLR};
+\node[anchor=north west,inner sep=1.5pt,font=\tiny\sffamily] at (0.6,-0.75) {L = left PIC header, R = right header (L5 = 5th socket from top). (n) = PIC pin.};
+\draw[dashed,thick] (10.6,-0.6) rectangle (24.35,22.6);
+\node[anchor=south west,inner sep=1.5pt,font=\small\sffamily] at (10.8,22.6) {\textbf{HUB BOARD} (perfboard on Viva standoffs)};
+\draw[very thick] (13.0,21.4) -- (13.0,3.9);
+\draw[very thick] (15.5,20) -- (15.5,0.3);
+\node[font=\tiny\sffamily,rotate=90,anchor=south] at (12.95,10.2) {+5 V RAIL (row 11)};
+\node[font=\tiny\sffamily,rotate=90,anchor=south] at (15.45,10.2) {GND RAIL (row 2)};
+\draw (9.0,21.4) -- (13.0,21.4) node[circ]{};
+\draw (9.0,0.3) -- (15.5,0.3) node[circ]{};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,21.4) {W-VDD};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,0.3) {W-VSS};
+\draw (13.0,16.05) node[circ]{} to[eC,l_={\tiny\sffamily C1 470\,\textmu F}] (15.5,16.05) node[circ]{};
+\draw (15.5,20) node[circ]{} -- (24.0,20);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,20) {GND};
+\draw[] (13.0,18.95) -- (15.34,18.95) arc (180:0:0.16) -- (24.0,18.95);
+\draw (13.0,18.95) node[circ]{};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,18.95) {+5 V};
+\draw[] (9.0,17.9) -- (12.84,17.9) arc (180:0:0.16) -- (15.34,17.9) arc (180:0:0.16) -- (24.0,17.9);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,17.9) {W3 RC5};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,17.9) {W3 servo PWM};
+\draw (15.5,15.2) node[circ]{} -- (24.0,15.2);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,15.2) {GND};
+\draw[] (13.0,14.15) -- (15.34,14.15) arc (180:0:0.16) -- (24.0,14.15);
+\draw (13.0,14.15) node[circ]{};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,14.15) {+5 V};
+\draw[] (9.0,13.1) -- (12.84,13.1) arc (180:0:0.16) -- (15.34,13.1) arc (180:0:0.16) -- (24.0,13.1);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,13.1) {W7 RB6};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,13.1) {W7 SCL};
+\draw[] (9.0,12.05) -- (12.84,12.05) arc (180:0:0.16) -- (15.34,12.05) arc (180:0:0.16) -- (24.0,12.05);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,12.05) {W8 RB4};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,12.05) {W8 SDA};
+\draw[] (9.0,11.0) -- (12.84,11.0) arc (180:0:0.16) -- (15.34,11.0) arc (180:0:0.16) -- (24.0,11.0);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,11.0) {W9 RC0};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,11.0) {W9 GRN LED};
+\draw[] (9.0,9.35) -- (12.84,9.35) arc (180:0:0.16) -- (15.34,9.35) arc (180:0:0.16) -- (24.0,9.35);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,9.35) {W10 RC1};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,9.35) {W10 RED LED};
+\draw[] (13.0,8.3) -- (15.34,8.3) arc (180:0:0.16) -- (24.0,8.3);
+\draw (13.0,8.3) node[circ]{};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,8.3) {+5 V};
+\draw (15.5,7.25) node[circ]{} -- (24.0,7.25);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,7.25) {GND};
+\draw[] (9.0,6.2) -- (12.84,6.2) arc (180:0:0.16) -- (15.34,6.2) arc (180:0:0.16) -- (24.0,6.2);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,6.2) {W13 RA2};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,6.2) {W13 IR OUT};
+\draw[] (9.0,5.15) -- (12.84,5.15) arc (180:0:0.16) -- (15.34,5.15) arc (180:0:0.16) -- (24.0,5.15);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,5.15) {W14 RA4};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,5.15) {W14 BUTTON};
+\draw (19.0,2.7) rectangle (21.6,4.5);
+\node[font=\tiny\sffamily,align=center] at (20.55,3.9) {BZ1 BUZZER MODULE};
+\node[font=\tiny\sffamily] at (19.35,3.4) {S}; \node[font=\tiny\sffamily] at (20.3,3.0) {$-$}; \node[font=\tiny\sffamily] at (21.2,3.0) {mid};
+\draw (21.2,2.7) -- (21.2,2.45); \node[font=\tiny\sffamily,anchor=north] at (21.2,2.45) {NC};
+\draw[] (13.0,3.9) -- (15.34,3.9) arc (180:0:0.16) -- (19.0,3.9);
+\draw (13.0,3.9) node[circ]{};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (15.8,3.9) {+5 V};
+\node[npn,anchor=B] (Q) at (19.6,1.8) {};
+\node[font=\tiny\sffamily,anchor=west] at ([xshift=2pt]Q.east) {Q1 2N3904};
+\draw (Q.C) -- (Q.C |- 0,2.7);
+\draw (Q.E) -- (Q.E |- 0,0.3) -- (15.5,0.3);
+\draw[] (9.0,1.8) -- (12.84,1.8) arc (180:0:0.16) -- (15.34,1.8) arc (180:0:0.16) -- (16.4,1.8);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (9.75,1.8) {W15 RC4};
+\draw (16.4,1.8) to[R,l={\tiny\sffamily R1 1\,k$\Omega$}] (19.6,1.8);
+\draw[thick,fill=white] (24.0,4.65) rectangle (24.7,20.5);
+\node[font=\tiny\sffamily] at (24.35,20) {1};
+\draw[gray] (24.0,19.475) -- (24.7,19.475);
+\node[font=\tiny\sffamily] at (24.35,18.95) {2};
+\draw[gray] (24.0,18.424999999999997) -- (24.7,18.424999999999997);
+\node[font=\tiny\sffamily] at (24.35,17.9) {3};
+\draw[gray] (24.0,17.375) -- (24.7,17.375);
+\node[font=\tiny\sffamily] at (24.35,16.85) {4};
+\draw[gray] (24.0,16.025) -- (24.7,16.025);
+\node[font=\tiny\sffamily] at (24.35,15.2) {5};
+\draw[gray] (24.0,14.675) -- (24.7,14.675);
+\node[font=\tiny\sffamily] at (24.35,14.15) {6};
+\draw[gray] (24.0,13.625) -- (24.7,13.625);
+\node[font=\tiny\sffamily] at (24.35,13.1) {7};
+\draw[gray] (24.0,12.575) -- (24.7,12.575);
+\node[font=\tiny\sffamily] at (24.35,12.05) {8};
+\draw[gray] (24.0,11.525) -- (24.7,11.525);
+\node[font=\tiny\sffamily] at (24.35,11.0) {9};
+\draw[gray] (24.0,10.175) -- (24.7,10.175);
+\node[font=\tiny\sffamily] at (24.35,9.35) {10};
+\draw[gray] (24.0,8.825) -- (24.7,8.825);
+\node[font=\tiny\sffamily] at (24.35,8.3) {11};
+\draw[gray] (24.0,7.775) -- (24.7,7.775);
+\node[font=\tiny\sffamily] at (24.35,7.25) {12};
+\draw[gray] (24.0,6.725) -- (24.7,6.725);
+\node[font=\tiny\sffamily] at (24.35,6.2) {13};
+\draw[gray] (24.0,5.675000000000001) -- (24.7,5.675000000000001);
+\node[font=\tiny\sffamily] at (24.35,5.15) {14};
+\node[font=\scriptsize\sffamily\bfseries,anchor=south] at (24.35,20.5) {P1};
+\node[font=\tiny\sffamily,anchor=north,align=center] at (24.35,4.65) {14-pin\\header};
+\draw[dashed,thick] (26.0,16.4) rectangle (42.2,20.9);
+\node[anchor=south west,inner sep=1.5pt,font=\small\sffamily] at (26.2,20.9) {\textbf{SERVO PLUG} (P1 pins 1--3, brown on pin 1)};
+\draw[thick] (36.0,16.9) rectangle (40.5,20.5); \node[font=\scriptsize\sffamily,align=center] at (38.6,18.7) {M1\\SERVO\\MG90S / SG90};
+\draw (24.7,20) -- (36.0,20); \node[font=\tiny\sffamily,anchor=west] at (36.05,20) {GND};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (26.3,20) {BN};
+\draw (24.7,18.95) -- (36.0,18.95); \node[font=\tiny\sffamily,anchor=west] at (36.05,18.95) {+5 V};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (26.3,18.95) {RD};
+\draw (24.7,17.9) -- (36.0,17.9); \node[font=\tiny\sffamily,anchor=west] at (36.05,17.9) {PWM};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (26.3,17.9) {W3 OG};
+\node[font=\tiny\sffamily,anchor=west] at (25.2,16.85) {4 spare};
+\draw[dashed,thick] (26.0,10.1) rectangle (42.2,15.9);
+\node[anchor=south west,inner sep=1.5pt,font=\small\sffamily] at (26.2,15.9) {\textbf{BOARD 1: DISPLAY} (5-wire lead on P1 pins 5--9)};
+\draw[thick] (37.0,11.6) rectangle (40.5,15.6); \node[font=\scriptsize\sffamily,align=center] at (39.2,13.6) {U2\\OLED\\SSD1306\\128$\times$64 I$^2$C};
+\draw[] (24.7,15.2) -- (37.0,15.2);
+\node[font=\tiny\sffamily,anchor=west] at (37.05,15.2) {GND};
+\draw[] (24.7,14.15) -- (27.44,14.15) arc (180:0:0.16) -- (37.0,14.15);
+\node[font=\tiny\sffamily,anchor=west] at (37.05,14.15) {VCC};
+\draw[] (24.7,13.1) -- (27.44,13.1) arc (180:0:0.16) -- (37.0,13.1);
+\node[font=\tiny\sffamily,anchor=west] at (37.05,13.1) {SCL};
+\draw[] (24.7,12.05) -- (27.44,12.05) arc (180:0:0.16) -- (37.0,12.05);
+\node[font=\tiny\sffamily,anchor=west] at (37.05,12.05) {SDA};
+\draw (27.6,15.2) node[circ]{} -- (27.6,10.4) -- (34.6,10.4) -- (34.6,11.0);
+\draw[] (24.7,11.0) -- (27.44,11.0) arc (180:0:0.16) -- (28.6,11.0);
+\draw (28.6,11.0) to[R,l={\tiny\sffamily R2 330\,$\Omega$}] (31.4,11.0) to[leDo,l={\tiny\sffamily LED1 GREEN}] (34.6,11.0);
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (28.0,15.2) {W5 GND};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (28.0,14.15) {W6 +5 V};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (28.0,13.1) {W7 SCL};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (28.0,12.05) {W8 SDA};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (24.8,11.0) {W9 GRN};
+\draw[dashed,thick] (26.0,4.2) rectangle (42.2,9.75);
+\node[anchor=north west,inner sep=1.5pt,font=\small\sffamily] at (26.2,4.2) {\textbf{BOARD 2: INPUT} (5-wire lead on P1 pins 10--14)};
+\draw[thick] (37.5,5.7) rectangle (40.5,8.8); \node[font=\scriptsize\sffamily,align=center] at (39.3,7.25) {U3\\IR RX\\VS1838B};
+\draw[] (24.7,8.3) -- (34.440000000000005,8.3) arc (180:0:0.16) -- (37.5,8.3);
+\node[font=\tiny\sffamily,anchor=west] at (37.55,8.3) {VCC};
+\draw[] (24.7,7.25) -- (37.5,7.25);
+\node[font=\tiny\sffamily,anchor=west] at (37.55,7.25) {GND};
+\draw[] (24.7,6.2) -- (33.040000000000006,6.2) arc (180:0:0.16) -- (37.5,6.2);
+\node[font=\tiny\sffamily,anchor=west] at (37.55,6.2) {OUT};
+\draw (28.6,9.35) to[R,l_={\tiny\sffamily R3 330\,$\Omega$}] (31.4,9.35) to[leDo,l_={\tiny\sffamily LED2 RED}] (34.6,9.35) -- (34.6,7.25) node[circ]{};
+\draw (24.7,9.35) -- (28.6,9.35);
+\draw (24.7,5.15) -- (29.0,5.15) to[push button,l_={\tiny\sffamily SW1 (lid button)}] (33.2,5.15) -- (33.2,7.25) node[circ]{};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (24.8,9.35) {W10 RED};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (24.8,8.3) {W11 +5 V};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (24.8,7.25) {W12 GND};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (24.8,6.2) {W13 IR};
+\node[anchor=south west,inner sep=1.5pt,font=\scriptsize\sffamily] at (24.8,5.15) {W14 BTN};
+\node[font=\tiny\sffamily,anchor=north west,align=left] at (35.0,5.3) {RA4 uses the PIC's internal\\pull-up, so no resistor.};
+
+% ---- legend ----
+\begin{scope}[shift={(0.4,-7.6)}]
+\draw[thick] (0,0) rectangle (24.5,6.2);
+\node[anchor=north west,font=\small\bfseries] at (0.2,6.0) {SYMBOLS AND NOTES};
+\draw (0.4,4.6) -- (1.6,4.6); \fill (1.0,4.6) circle (2.2pt); \draw (1.0,4.6) -- (1.0,5.1);
+\node[anchor=west,font=\scriptsize] at (1.9,4.75) {Dot = wires joined (solder joint or rail)};
+\draw (0.4,3.7) -- (0.84,3.7) arc (180:0:0.16) -- (1.6,3.7); \draw (1.0,3.3) -- (1.0,4.05);
+\node[anchor=west,font=\scriptsize] at (1.9,3.7) {Hop = wires cross, NOT joined};
+\draw[dashed,thick] (0.4,2.45) rectangle (1.6,3.0);
+\node[anchor=west,font=\scriptsize] at (1.9,2.72) {Dashed box = one board / assembly};
+\draw[fill=white] (0.7,1.55) rectangle (1.3,1.95); \node[font=\tiny] at (1.0,1.75) {L5};
+\node[anchor=west,font=\scriptsize] at (1.9,1.75) {Viva header socket (plug-in jumper end)};
+\draw (1.0,1.0) -- (1.0,0.8) node[ground]{};
+\node[anchor=west,font=\scriptsize] at (1.9,0.75) {Ground (Viva VSS / 0 V)};
+\node[anchor=north west,font=\scriptsize,align=left,text width=12.6cm] at (11.4,5.95) {%
+\textbf{W-numbers} name each wire. W1--W14 match the P1 header pin they land on; W15 is the buzzer drive.
+Write the same labels on the hub's jumper leads.\\[3pt]
+\textbf{Wire codes} BN / RD / OG are the servo's own lead colors (brown = GND).\\[3pt]
+\textbf{Power:} 7--12 V into J1, the Viva's regulator makes +5 V. The Snap stays in the ICSP header and
+needs no wires. Viva 5V/3V3 jumper on 5V.\\[3pt]
+\textbf{Unused PIC pins:} RA5 (Viva RGB LED, held off), RC3, RC6, RC7, RB7, RB5, RC2.\\[3pt]
+\textbf{Check before power:} no beep between the +5 V and GND rails; brown servo wire on P1 pin 1;
+OLED pin order on your module is GND, VCC (swap if it reads VCC, GND).};
+\end{scope}
+% ---- title block ----
+\begin{scope}[shift={(25.6,-7.6)}]
+\draw[thick] (0,0) rectangle (16.6,6.2);
+\draw (0,4.0) -- (16.6,4.0); \draw (0,2.6) -- (16.6,2.6); \draw (0,1.3) -- (16.6,1.3);
+\draw (8.3,0) -- (8.3,2.6); \draw (12.4,0) -- (12.4,1.3);
+\node[anchor=north west,font=\tiny] at (0.15,6.1) {TITLE};
+\node[font=\Large\bfseries] at (8.3,5.25) {BEATLOCK IR SECURITY LOCK};
+\node[font=\normalsize] at (8.3,4.5) {WIRING DIAGRAM \textendash{} perfboard build};
+\node[anchor=north west,font=\tiny] at (0.15,3.9) {PROJECT};
+\node[font=\small] at (8.3,3.2) {Microcontrollers final project};
+\node[anchor=north west,font=\tiny] at (0.15,2.5) {CONTROLLER};
+\node[font=\scriptsize] at (4.15,1.85) {PIC16F1829 on Viva 5.4, 4 MHz};
+\node[anchor=north west,font=\tiny] at (8.45,2.5) {FIRMWARE};
+\node[font=\scriptsize] at (12.45,1.85) {FinalProject/code/final/main.c};
+\node[anchor=north west,font=\tiny] at (0.15,1.2) {BUILD};
+\node[font=\scriptsize] at (4.15,0.5) {Viva 5.4 + hub + 2 perfboards};
+\node[anchor=north west,font=\tiny] at (8.45,1.2) {DATE};
+\node[font=\scriptsize] at (10.35,0.5) {Dec 18, 2026};
+\node[anchor=north west,font=\tiny] at (12.55,1.2) {SHEET};
+\node[font=\scriptsize] at (14.5,0.5) {1 of 1 \quad REV A};
+\end{scope}
+\end{tikzpicture}
+\end{document}

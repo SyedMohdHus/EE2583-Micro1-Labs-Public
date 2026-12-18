@@ -3,6 +3,7 @@
 The lock is built on the Viva 5.4 lab board, with the MPLAB Snap left plugged into the ICSP header on the bottom edge. The pins match the benchmark code in [`../code/benchmark/main.c`](../code/benchmark/main.c), so no code changes are needed.
 
 - **Pin map:** [IRLock_wiring.svg](IRLock_wiring.svg)
+- **Full wiring diagram (schematic, one sheet):** [schematic/IRLock_wiring_diagram.pdf](schematic/IRLock_wiring_diagram.pdf) (PNG and LaTeX/CircuiTikZ source in the same folder)
 
 The Snap plugs straight into the programming header with no wires.
 
